@@ -1,0 +1,58 @@
+.wcp-image-select .wcp-image-select-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -5px -10px;
+    padding: 0;
+    list-style: none;
+}
+
+.wcp-image-select .wcp-image-select-item {
+    position: relative;
+    box-sizing: border-box;
+    flex-basis: calc(25% - 10px);
+    min-width: 90px;
+    max-width: 140px;
+    margin: 0 5px 10px;
+    padding: 5px;
+    border: 1px solid #e1e1e1;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+}
+
+.vc_col-sm-6 .wcp-image-select .wcp-image-select-item {
+    flex-basis: calc(33.3333333% - 10px);
+    min-width: 40px;
+    max-width: 80px;
+}
+
+.wcp-image-select .wcp-image-select-item:not(.wcp-active):hover {
+    border-color: #c8c8c8;
+    box-shadow: 0 0 2px rgba(0, 0, 0, .1);
+}
+
+.wcp-image-select .wcp-image-select-item.wcp-active {
+    border-color: #3f9cc7;
+    box-shadow: 0 0 0 3px rgba(63, 156, 199, .2);
+}
+
+.wcp-image-select .wcp-image-select-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.wcp-image-select .wcp-image-select-item.wcp-with-title img {
+    margin-bottom: 5px;
+}
+
+.wcp-image-select .wcp-image-select-item h4 {
+    margin: 0;
+    color: #333;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+}

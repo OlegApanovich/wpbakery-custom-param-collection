@@ -344,6 +344,61 @@ function your_name_integrate() {
     ] );
 }
 ```
+### 7. Image Select
+
+__type__ : custom_image_select
+
+__Description:__
+Select one value from a list of options presented as images (with optional titles under them).
+
+__Param Attributes:__
+
+ Name        | Type   | Required | Description |
+|-------------|--------|----------|-------------|
+| param_name  | string | yes      | Param slug. |
+| options     | array  | yes      | List of options. Each option is an array with keys: `value` (saved value), `title` (option label), `image` (image URL). |
+| default     | string | no       | Default selected value. |
+| show_title  | bool   | no       | Show option title under the image. Default `true`. |
+| allowed_unselect | bool | no    | Allow to unselect the active option by clicking it again (value becomes empty). Default `false`. |
+
+__Exemple:__
+
+```php
+add_action( 'vc_before_init', 'your_name_integrate' );
+function your_name_integrate() {
+    vc_map( [
+        "name" => __( 'Custom Element', 'my-text-domain' ),
+        'base' => 'bartag',
+        'category' => __( 'Content', 'my-text-domain'),
+        'params' => [
+            [
+                'type'             => 'custom_image_select',
+                'param_name'       => 'alignment',
+                'heading'          => __( 'Alignment', 'my-text-domain' ),
+                'default'          => 'left',
+                'options'          => [
+                    [
+                        'value' => 'left',
+                        'title' => __( 'Left', 'my-text-domain' ),
+                        'image' => MY_ASSETS_URL . '/settings/align/left.jpg',
+                    ],
+                    [
+                        'value' => 'center',
+                        'title' => __( 'Center', 'my-text-domain' ),
+                        'image' => MY_ASSETS_URL . '/settings/align/center.jpg',
+                    ],
+                    [
+                        'value' => 'right',
+                        'title' => __( 'Right', 'my-text-domain' ),
+                        'image' => MY_ASSETS_URL . '/settings/align/right.jpg',
+                    ],
+                ],
+                'edit_field_class' => 'vc_col-sm-6 vc_column',
+            ],
+        ]
+    ] );
+}
+```
 ## Bonus
 Additionally to custom parameter collection, we provide functionality to group parameters together. In the edit element popup, this will be visible as a border on the right side of the parameter.
 To enable this, you need to provide an additional parameter attribute called 'wcp_group_color' with the value of color hash.

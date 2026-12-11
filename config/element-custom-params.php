@@ -43,4 +43,11 @@ return [
 		'subtitle'          => '',
 		'color'             => '#E7E7E7',
 	],
+	'image_select'  => [
+		'type'             => '',
+		'options'          => [],
+		'default'          => '',
+		'show_title'       => true,
+		'allowed_unselect' => false,
+	],
 ];

@@ -120,7 +120,8 @@ class ElementParamsLoader {
 	 * @return string|null
 	 */
 	public function get_param_script( $param_slug, $prefix_slug ) {
-		$path             = '/js/params/' . $param_slug . '.js';
+		$file_name        = str_replace( '_', '-', $param_slug );
+		$path             = '/js/params/' . $file_name . '.js';
 		$param_script     = WPBCUSTOMPARAMCCOLECTION_ASSETS_DIR . $path;
 		$param_script_url = WPBCUSTOMPARAMCCOLECTION_ASSETS_URI . $path . '?param_name=' . $prefix_slug;
 
