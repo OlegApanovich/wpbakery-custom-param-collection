@@ -384,29 +384,35 @@ function your_name_integrate() {
         'category' => __( 'Content', 'my-text-domain'),
         'params' => [
             [
-                'type'             => 'custom_image_select',
-                'param_name'       => 'alignment',
-                'heading'          => __( 'Alignment', 'my-text-domain' ),
-                'default'          => 'left',
-                'options'          => [
+                'type'       => 'custom_image_select',
+                'param_name' => 'template',
+                'heading'    => __( 'Page Template', 'my-text-domain' ),
+                'default'    => 'landing',
+                'options'    => [
                     [
-                        'value'   => 'left',
-                        'title'   => __( 'Left', 'my-text-domain' ),
-                        'image'   => MY_ASSETS_URL . '/settings/align/left.jpg',
+                        'value'   => 'landing',
+                        'title'   => __( 'Landing', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/landing.jpg',
                         'preview' => true,
                     ],
                     [
-                        'value' => 'center',
-                        'title' => __( 'Center', 'my-text-domain' ),
-                        'image' => MY_ASSETS_URL . '/settings/align/center.jpg',
+                        'value'   => 'blog',
+                        'title'   => __( 'Blog', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/blog.jpg',
+                        'preview' => true,
                     ],
                     [
-                        'value' => 'right',
-                        'title' => __( 'Right', 'my-text-domain' ),
-                        'image' => MY_ASSETS_URL . '/settings/align/right.jpg',
+                        'value'   => 'shop',
+                        'title'   => __( 'Shop', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/shop.jpg',
+                        'preview' => true,
+                    ],
+                    [
+                        'value' => 'portfolio',
+                        'title' => __( 'Portfolio', 'my-text-domain' ),
+                        'image' => MY_ASSETS_URL . '/templates/portfolio.jpg',
                     ],
                 ],
-                'edit_field_class' => 'vc_col-sm-6 vc_column',
             ],
         ]
     ] );
