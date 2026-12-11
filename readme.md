@@ -351,6 +351,10 @@ __type__ : custom_image_select
 __Description:__
 Select one value from a list of options presented as images (with optional titles under them).
 
+__Screnshot:__
+
+![Image Select Param](assets/images/github-readme/screen-7.png)
+
 __Param Attributes:__
 
  Name        | Type   | Required | Description |
