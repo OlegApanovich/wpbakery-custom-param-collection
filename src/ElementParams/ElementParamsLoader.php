@@ -120,11 +120,15 @@ class ElementParamsLoader {
 	 * @return string|null
 	 */
 	public function get_param_script( $param_slug, $prefix_slug ) {
-		$path             = '/js/params/' . $param_slug . '.js';
-		$param_script     = WPBCUSTOMPARAMCCOLECTION_ASSETS_DIR . $path;
-		$param_script_url = WPBCUSTOMPARAMCCOLECTION_ASSETS_URI . $path . '?param_name=' . $prefix_slug;
+		$file_name    = str_replace( '_', '-', $param_slug );
+		$path         = '/js/params/' . $file_name . '.js';
+		$param_script = WPBCUSTOMPARAMCCOLECTION_ASSETS_DIR . $path;
+		if ( ! file_exists( $param_script ) ) {
+			return null;
+		}
 
-		return file_exists( $param_script ) ? $param_script_url : null;
+		// File modification time as version, so browsers don't keep a stale cached script after update.
+		return WPBCUSTOMPARAMCCOLECTION_ASSETS_URI . $path . '?param_name=' . $prefix_slug . '&ver=' . filemtime( $param_script );
 	}
 
 	/**

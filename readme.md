@@ -344,6 +344,80 @@ function your_name_integrate() {
     ] );
 }
 ```
+### 7. Image Select
+
+__type__ : custom_image_select
+
+__Description:__
+Select one value from a list of options presented as images (with optional titles under them).
+
+__Screnshot:__
+
+![Image Select Param](assets/images/github-readme/screen-7.png)
+
+__Param Attributes:__
+
+ Name        | Type   | Required | Description |
+|-------------|--------|----------|-------------|
+| param_name  | string | yes      | Param slug. |
+| options     | array  | yes      | List of options, see __Option Attributes__ below. |
+| default     | string | no       | Default selected value. |
+| show_title  | bool   | no       | Show option title under the image. Default `true`. |
+
+__Option Attributes:__
+
+ Name        | Type   | Required | Description |
+|-------------|--------|----------|-------------|
+| value       | string | yes      | Saved param value when option selected. |
+| title       | string | no       | Option label. |
+| image       | string | no       | Option image URL. |
+| preview     | bool   | no       | Show a bigger preview of the option image (up to 300×300px) when mouse rests on it. Default `false`. |
+
+__Exemple:__
+
+```php
+add_action( 'vc_before_init', 'your_name_integrate' );
+function your_name_integrate() {
+    vc_map( [
+        "name" => __( 'Custom Element', 'my-text-domain' ),
+        'base' => 'bartag',
+        'category' => __( 'Content', 'my-text-domain'),
+        'params' => [
+            [
+                'type'       => 'custom_image_select',
+                'param_name' => 'template',
+                'heading'    => __( 'Page Template', 'my-text-domain' ),
+                'default'    => 'landing',
+                'options'    => [
+                    [
+                        'value'   => 'landing',
+                        'title'   => __( 'Landing', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/landing.jpg',
+                        'preview' => true,
+                    ],
+                    [
+                        'value'   => 'blog',
+                        'title'   => __( 'Blog', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/blog.jpg',
+                        'preview' => true,
+                    ],
+                    [
+                        'value'   => 'shop',
+                        'title'   => __( 'Shop', 'my-text-domain' ),
+                        'image'   => MY_ASSETS_URL . '/templates/shop.jpg',
+                        'preview' => true,
+                    ],
+                    [
+                        'value' => 'portfolio',
+                        'title' => __( 'Portfolio', 'my-text-domain' ),
+                        'image' => MY_ASSETS_URL . '/templates/portfolio.jpg',
+                    ],
+                ],
+            ],
+        ]
+    ] );
+}
+```
 ## Bonus
 Additionally to custom parameter collection, we provide functionality to group parameters together. In the edit element popup, this will be visible as a border on the right side of the parameter.
 To enable this, you need to provide an additional parameter attribute called 'wcp_group_color' with the value of color hash.
