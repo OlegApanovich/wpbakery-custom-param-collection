@@ -15,8 +15,7 @@ $current_value = $_this->get_value( $settings, $value );
 $show_title    = filter_var( $settings['show_title'], FILTER_VALIDATE_BOOLEAN );
 ?>
 
-<div class="wcp-image-select" data-allowed-unselect="<?php echo filter_var( $settings['allowed_unselect'], FILTER_VALIDATE_BOOLEAN ) ? '1' : '0'; ?>"
->
+<div class="wcp-image-select">
 	<input
 			type="hidden"
 			class="wcp-image-select-input <?php echo esc_attr( $_this->get_param_classes( $settings ) ); ?>"

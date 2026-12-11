@@ -16,7 +16,6 @@ class ImageSelect extends ElementParamsAbstract {
 	/**
 	 * Get normalized list of options.
 	 * Each option is an array with 'value', 'title', 'image' and 'preview' keys.
-	 * Option 'preview' falls back to the param level 'preview' attribute.
 	 *
 	 * @param array $settings
 	 * @return array
@@ -26,15 +25,13 @@ class ImageSelect extends ElementParamsAbstract {
 			return [];
 		}
 
-		$preview_default = filter_var( $settings['preview'], FILTER_VALIDATE_BOOLEAN );
-
 		$options = [];
 		foreach ( $settings['options'] as $option ) {
 			if ( ! is_array( $option ) || ! isset( $option['value'] ) ) {
 				continue;
 			}
 
-			$options[] = $this->normalize_option( $option, $preview_default );
+			$options[] = $this->normalize_option( $option );
 		}
 
 		return $options;
@@ -44,15 +41,14 @@ class ImageSelect extends ElementParamsAbstract {
 	 * Normalize single option.
 	 *
 	 * @param array $option
-	 * @param bool  $preview_default Param level 'preview' value, used when option doesn't set own one.
 	 * @return array
 	 */
-	public function normalize_option( array $option, bool $preview_default ): array {
+	public function normalize_option( array $option ): array {
 		return [
 			'value'   => (string) $option['value'],
 			'title'   => (string) ( $option['title'] ?? '' ),
 			'image'   => (string) ( $option['image'] ?? '' ),
-			'preview' => isset( $option['preview'] ) ? filter_var( $option['preview'], FILTER_VALIDATE_BOOLEAN ) : $preview_default,
+			'preview' => filter_var( $option['preview'] ?? false, FILTER_VALIDATE_BOOLEAN ),
 		];
 	}
 

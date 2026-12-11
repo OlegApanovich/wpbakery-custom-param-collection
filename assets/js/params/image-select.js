@@ -8,11 +8,9 @@
     const $item = jQuery(this);
     const $wrapper = $item.closest('.wcp-image-select');
     const $input = $wrapper.find('.wcp-image-select-input').first();
-    const allowedUnselect = '1' === String($wrapper.data('allowed-unselect'));
 
+    // Click on the active option unselects it.
     if ($item.hasClass('wcp-active')) {
-      if (!allowedUnselect) return;
-
       $item.removeClass('wcp-active');
       $input.val('').trigger('change');
       return;
@@ -22,7 +20,7 @@
     $input.val($item.data('value')).trigger('change');
   });
 
-  // Bigger image preview on hover, enabled per option (or for all options) by the 'preview' attribute.
+  // Bigger image preview on hover, enabled per option by its 'preview' key.
   // Preview box lives in body so the edit panel scroll container can't clip it.
   const OFFSET = 10;
   // Delay before showing preview, so it doesn't pop up while moving across tiles or selecting.

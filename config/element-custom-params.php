@@ -44,11 +44,9 @@ return [
 		'color'             => '#E7E7E7',
 	],
 	'image_select'  => [
-		'type'             => '',
-		'options'          => [],
-		'default'          => '',
-		'show_title'       => true,
-		'allowed_unselect' => false,
-		'preview'          => false,
+		'type'       => '',
+		'options'    => [],
+		'default'    => '',
+		'show_title' => true,
 	],
 ];
