@@ -15,7 +15,8 @@ $current_value = $_this->get_value( $settings, $value );
 $show_title    = filter_var( $settings['show_title'], FILTER_VALIDATE_BOOLEAN );
 ?>
 
-<div class="wcp-image-select" data-allowed-unselect="<?php echo filter_var( $settings['allowed_unselect'], FILTER_VALIDATE_BOOLEAN ) ? '1' : '0'; ?>">
+<div class="wcp-image-select" data-allowed-unselect="<?php echo filter_var( $settings['allowed_unselect'], FILTER_VALIDATE_BOOLEAN ) ? '1' : '0'; ?>"
+>
 	<input
 			type="hidden"
 			class="wcp-image-select-input <?php echo esc_attr( $_this->get_param_classes( $settings ) ); ?>"
@@ -27,7 +28,10 @@ $show_title    = filter_var( $settings['show_title'], FILTER_VALIDATE_BOOLEAN );
 			<li
 					class="wcp-image-select-item<?php echo $option['value'] === $current_value ? ' wcp-active' : ''; ?><?php echo $show_title ? ' wcp-with-title' : ''; ?>"
 					data-value="<?php echo esc_attr( $option['value'] ); ?>"
-					title="<?php echo esc_attr( $option['title'] ); ?>"
+					data-preview="<?php echo $option['preview'] ? '1' : '0'; ?>"
+					<?php if ( ! $option['preview'] ) : ?>
+						title="<?php echo esc_attr( $option['title'] ); ?>"
+					<?php endif; ?>
 			>
 				<?php if ( $option['image'] ) : ?>
 					<img src="<?php echo esc_url( $option['image'] ); ?>" alt="<?php echo esc_attr( $option['title'] ); ?>">

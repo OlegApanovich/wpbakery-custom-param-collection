@@ -360,10 +360,11 @@ __Param Attributes:__
  Name        | Type   | Required | Description |
 |-------------|--------|----------|-------------|
 | param_name  | string | yes      | Param slug. |
-| options     | array  | yes      | List of options. Each option is an array with keys: `value` (saved value), `title` (option label), `image` (image URL). |
+| options     | array  | yes      | List of options. Each option is an array with keys: `value` (saved value), `title` (option label), `image` (image URL), `preview` (optional bool, overrides the param level `preview` for this option). |
 | default     | string | no       | Default selected value. |
 | show_title  | bool   | no       | Show option title under the image. Default `true`. |
 | allowed_unselect | bool | no    | Allow to unselect the active option by clicking it again (value becomes empty). Default `false`. |
+| preview     | bool   | no       | Show a bigger preview of the option image on mouse hover (up to 300×300px) for all options. Can be set per option as well. Default `false`. |
 
 __Exemple:__
 

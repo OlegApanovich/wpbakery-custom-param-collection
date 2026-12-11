@@ -49,5 +49,6 @@ return [
 		'default'          => '',
 		'show_title'       => true,
 		'allowed_unselect' => false,
+		'preview'          => false,
 	],
 ];

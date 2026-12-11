@@ -48,6 +48,34 @@
     margin-bottom: 5px;
 }
 
+#wcp-image-select-preview {
+    position: fixed;
+    z-index: 999999;
+    top: 0;
+    left: 0;
+    display: block;
+    visibility: hidden;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 1px solid #e1e1e1;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    pointer-events: none;
+}
+
+#wcp-image-select-preview.wcp-visible {
+    visibility: visible;
+}
+
+#wcp-image-select-preview img {
+    display: block;
+    max-width: 300px;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+}
+
 .wcp-image-select .wcp-image-select-item h4 {
     margin: 0;
     color: #333;
