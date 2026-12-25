@@ -20,7 +20,8 @@
     $input.val($item.data('value')).trigger('change');
   });
 
-  // Bigger image preview on hover, enabled per option by its 'preview' key.
+  // Image preview on hover, enabled per option by its 'preview' key: URL of image to show (data-preview, e.g. animated).
+  // Option image is shown instead when preview image fails to load.
   // Preview box lives in body so the edit panel scroll container can't clip it.
   const OFFSET = 10;
   // Delay before showing preview, so it doesn't pop up while moving across tiles or selecting.
@@ -59,19 +60,23 @@
     clearTimeout(showTimer);
     showTimer = null;
     if ($preview) {
-      $preview.removeClass('wcp-visible').find('img').off('load');
+      $preview.removeClass('wcp-visible').find('img').off('load error');
     }
   };
 
   const showPreview = ($item) => {
-    const src = $item.find('img').attr('src');
+    const tileSrc = $item.find('img').attr('src');
+    const src = $item.attr('data-preview');
     if (!src) return;
 
     const $box = getPreview();
     const $img = $box.find('img');
 
     // Show and position once the image size is known.
-    $img.off('load').on('load', () => positionPreview($item));
+    $img.off('load error').on('load', () => positionPreview($item));
+    if (tileSrc && src !== tileSrc) {
+      $img.one('error', () => $img.attr('src', tileSrc));
+    }
     $img.attr('src', src);
 
     if ($img[0].complete) {
@@ -79,11 +84,11 @@
     }
   };
 
-  jQuery(document).on('mouseenter', '.wcp-image-select .wcp-image-select-item[data-preview="1"]', function () {
+  jQuery(document).on('mouseenter', '.wcp-image-select .wcp-image-select-item[data-preview]', function () {
     const $item = jQuery(this);
     hidePreview();
     showTimer = setTimeout(() => showPreview($item), SHOW_DELAY);
   });
 
-  jQuery(document).on('mouseleave click', '.wcp-image-select .wcp-image-select-item[data-preview="1"]', hidePreview);
+  jQuery(document).on('mouseleave click', '.wcp-image-select .wcp-image-select-item[data-preview]', hidePreview);
 })();

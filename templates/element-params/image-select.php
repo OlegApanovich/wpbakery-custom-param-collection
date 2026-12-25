@@ -27,8 +27,9 @@ $show_title    = filter_var( $settings['show_title'], FILTER_VALIDATE_BOOLEAN );
 			<li
 					class="wcp-image-select-item<?php echo $option['value'] === $current_value ? ' wcp-active' : ''; ?><?php echo $show_title ? ' wcp-with-title' : ''; ?>"
 					data-value="<?php echo esc_attr( $option['value'] ); ?>"
-					data-preview="<?php echo $option['preview'] ? '1' : '0'; ?>"
-					<?php if ( ! $option['preview'] ) : ?>
+					<?php if ( $option['preview'] ) : ?>
+						data-preview="<?php echo esc_url( $option['preview'] ); ?>"
+					<?php else : ?>
 						title="<?php echo esc_attr( $option['title'] ); ?>"
 					<?php endif; ?>
 			>

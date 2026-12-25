@@ -371,7 +371,7 @@ __Option Attributes:__
 | value       | string | yes      | Saved param value when option selected. |
 | title       | string | no       | Option label. |
 | image       | string | no       | Option image URL. |
-| preview     | bool   | no       | Show a bigger preview of the option image (up to 300×300px) when mouse rests on it. Default `false`. |
+| preview     | string | no       | URL of image (up to 300×300px, e.g. an animated one) shown when mouse rests on the option; the option image is shown if it fails to load. No preview when empty. |
 
 __Exemple:__
 
@@ -393,19 +393,19 @@ function your_name_integrate() {
                         'value'   => 'landing',
                         'title'   => __( 'Landing', 'my-text-domain' ),
                         'image'   => MY_ASSETS_URL . '/templates/landing.jpg',
-                        'preview' => true,
+                        'preview' => MY_ASSETS_URL . '/templates/landing-preview.gif',
                     ],
                     [
                         'value'   => 'blog',
                         'title'   => __( 'Blog', 'my-text-domain' ),
                         'image'   => MY_ASSETS_URL . '/templates/blog.jpg',
-                        'preview' => true,
+                        'preview' => MY_ASSETS_URL . '/templates/blog-preview.gif',
                     ],
                     [
                         'value'   => 'shop',
                         'title'   => __( 'Shop', 'my-text-domain' ),
                         'image'   => MY_ASSETS_URL . '/templates/shop.jpg',
-                        'preview' => true,
+                        'preview' => MY_ASSETS_URL . '/templates/shop-preview.gif',
                     ],
                     [
                         'value' => 'portfolio',
