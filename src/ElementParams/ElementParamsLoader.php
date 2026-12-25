@@ -127,8 +127,11 @@ class ElementParamsLoader {
 			return null;
 		}
 
-		// File modification time as version, so browsers don't keep a stale cached script after update.
-		return WPBCUSTOMPARAMCCOLECTION_ASSETS_URI . $path . '?param_name=' . $prefix_slug . '&ver=' . filemtime( $param_script );
+		// File modification time as version, so browsers don't keep a stale cached script after update,
+		// param prefix keeps URL unique per prefix. Single query argument on purpose: WPBakery escapes the URL
+		// (& becomes &#038;) and its script loader doesn't decode it back, so anything after & would end up
+		// in URL fragment and be ignored by browser cache.
+		return WPBCUSTOMPARAMCCOLECTION_ASSETS_URI . $path . '?ver=' . filemtime( $param_script ) . '-' . $prefix_slug;
 	}
 
 	/**

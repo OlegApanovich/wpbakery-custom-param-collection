@@ -39,6 +39,7 @@ class ImageSelect extends ElementParamsAbstract {
 
 	/**
 	 * Normalize single option.
+	 * Its 'preview' key is URL of image (e.g. animated) shown on hover, empty for no preview.
 	 *
 	 * @param array $option
 	 * @return array
@@ -48,7 +49,7 @@ class ImageSelect extends ElementParamsAbstract {
 			'value'   => (string) $option['value'],
 			'title'   => (string) ( $option['title'] ?? '' ),
 			'image'   => (string) ( $option['image'] ?? '' ),
-			'preview' => filter_var( $option['preview'] ?? false, FILTER_VALIDATE_BOOLEAN ),
+			'preview' => is_string( $option['preview'] ?? null ) ? $option['preview'] : '',
 		];
 	}
 
